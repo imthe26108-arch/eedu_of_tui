@@ -1,0 +1,225 @@
+:root {
+  --site-brand: #0096a4;
+  --site-brand-dark: #08707a;
+  --site-ink: #172033;
+  --site-muted: #64748b;
+  --site-surface: #ffffff;
+  --site-soft: #f4fafb;
+  --site-border: rgba(15, 23, 42, 0.08);
+  --site-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--site-soft);
+  color: var(--site-ink);
+}
+
+.site-wrap {
+  background:
+    linear-gradient(180deg, rgba(0, 150, 164, 0.06), rgba(255, 255, 255, 0) 280px),
+    var(--site-soft);
+}
+
+.header-top {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--site-border);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+.site-logo {
+  color: var(--site-brand-dark) !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.site-navigation .site-menu > li > a {
+  border-radius: 8px;
+  color: var(--site-ink) !important;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.site-navigation .site-menu > li.active > a,
+.site-navigation .site-menu > li > a:hover {
+  background: rgba(0, 150, 164, 0.11);
+  color: var(--site-brand-dark) !important;
+  transform: translateY(-1px);
+}
+
+.search-form .form-control {
+  border-color: var(--site-border);
+  border-radius: 8px 0 0 8px;
+  min-width: 220px;
+}
+
+.search-form .form-control:focus {
+  border-color: var(--site-brand);
+  box-shadow: 0 0 0 0.18rem rgba(0, 150, 164, 0.16);
+}
+
+.search-form .btn {
+  background: var(--site-brand);
+  border-color: var(--site-brand);
+  border-radius: 0 8px 8px 0;
+}
+
+.section-title h2 {
+  color: var(--site-ink);
+  font-weight: 700;
+}
+
+.section-title h2::after {
+  background: var(--site-brand);
+}
+
+.half-post-entry,
+.post-entry-1,
+.post-entry-2,
+.trend-entry,
+.layui-card {
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.half-post-entry,
+.post-entry-2,
+.trend-entry {
+  background: var(--site-surface) !important;
+}
+
+.post-entry-1 {
+  background: var(--site-surface);
+}
+
+.half-post-entry:hover,
+.post-entry-1:hover,
+.post-entry-2:hover,
+.trend-entry:hover,
+.layui-card:hover {
+  border-color: rgba(0, 150, 164, 0.22);
+  box-shadow: var(--site-shadow);
+  transform: translateY(-2px);
+}
+
+.img-bg,
+.thumbnail,
+.post-entry-1 img {
+  background-size: cover;
+  background-position: center;
+}
+
+.post-meta,
+.date-read {
+  color: var(--site-muted);
+}
+
+.post-meta a,
+.date-read a,
+.more {
+  color: var(--site-brand-dark);
+}
+
+.number {
+  color: var(--site-brand);
+  font-weight: 800;
+}
+
+.custom-pagination li.active,
+.custom-pagination li a:hover {
+  background: var(--site-brand);
+  border-color: var(--site-brand);
+}
+
+.footer .site-section {
+  border-top: 1px solid var(--site-border);
+}
+
+.copyright p {
+  color: var(--site-muted);
+  margin-bottom: 0;
+}
+
+.site-search-status {
+  color: var(--site-brand-dark);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.site-search-hidden {
+  display: none !important;
+}
+
+.zyl_login_height img {
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.08);
+}
+
+.zyl_lofo_main {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+
+.zyl_lofo_main legend {
+  color: var(--site-ink);
+  font-weight: 700;
+}
+
+.zyl_lofo_main .layui-input {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--site-border);
+  border-radius: 8px;
+}
+
+.zyl_lofo_main .layui-input:focus {
+  border-color: var(--site-brand) !important;
+  box-shadow: 0 0 0 3px rgba(0, 150, 164, 0.12);
+}
+
+.zyl_lofo_main .layui-btn {
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.zyl_lofo_vercode {
+  background: rgba(0, 150, 164, 0.08);
+  border: 1px solid rgba(0, 150, 164, 0.2);
+  border-radius: 8px;
+  color: var(--site-brand-dark);
+  cursor: pointer;
+  letter-spacing: 2px;
+  padding-left: 0;
+  text-align: center;
+}
+
+.layui-elem-quote {
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.32);
+}
+
+@media screen and (max-width: 768px) {
+  .search-form {
+    width: 100%;
+  }
+
+  .search-form .form-control {
+    min-width: 0;
+  }
+
+  .zyl_lofo_main {
+    height: auto;
+    left: 16px;
+    right: 16px;
+    top: 18%;
+    width: auto;
+  }
+}

@@ -1,0 +1,37 @@
+System.register(["./chunk-vendor.js","./chunk-frameworks.js"],function(f){"use strict";var l,m,S,a,v,b,w,I,d,g;return{setters:[function(n){l=n.t,m=n.f,S=n.g,a=n.i,v=n.u},function(n){b=n.m,w=n.d,I=n.f,d=n.b,g=n.r}],execute:function(){f("m",n);function n(t={}){return(e,s,r)=>{r.value=b(r.value,t),Object.defineProperty(e,s,r)}}var y=Object.defineProperty,$=Object.getOwnPropertyDescriptor,T=(t,e)=>y(t,"name",{value:e,configurable:!0}),h=(t,e,s,r)=>{for(var i=r>1?void 0:r?$(e,s):e,o=t.length-1,c;o>=0;o--)(c=t[o])&&(i=(r?c(e,s,i):c(i))||i);return r&&i&&y(e,s,i),i};const x=new Map,p=class extends HTMLElement{constructor(){super(...arguments);this.showAllQualifiersIfNoneMatch=!0,this.fuzzyMatchQualifiers=!1,this.fuzzyMatchValues=!0,this.showSubmissionOptionIfInvalidSearchTerms=!1,this.suggestionsTitle="Available filters",this.spaceBetweenValueAndDescription=!0,this.selectorOfElementToActivateOnBlur=null,this.alphaTag=p.tagFn("Alpha"),this.betaTag=p.tagFn("Beta")}async cachedJSON(t){const e=await fetch(t,{headers:{"X-Requested-With":"XMLHttpRequest",Accept:"application/json"}});if(!e.ok){const s=new Error,r=e.statusText?` ${e.statusText}`:"";throw s.message=`HTTP ${e.status}${r}`,s}return e.json()}fetchQualifierSuggestions(){const t="data-suggestable-qualifiers",e=this.searchInput.getAttribute(t);if(e===null)throw new Error(`
+        ${t} is missing from ${this.searchInput.getAttribute("data-target")}.
+        Either add it or override fetchQualifierSuggestions.
+      `);return JSON.parse(e)}hideFilterSuggestions(){w(this.searchForm),this.autocompleteDropdown.hidden=!0,this.searchInput.setAttribute("aria-expanded","false")}updateFilterSuggestionResults(){const t=this.searchInput.value,s=(t.slice(0,this.searchInput.selectionEnd).match(/(:"[^"]+"?|\S)+$/)||[""])[0].replace(/"/g,"");this.autocompleteDropdown.hidden=!1,this.searchInput.setAttribute("aria-expanded","true");const[r,i]=s.split(":");i!=null?this.renderValueSuggestions(r,i):this.renderQualifierSuggestions(r),t.trim().length>0&&(!this.invalidSearchTerms()||this.showSubmissionOptionIfInvalidSearchTerms)&&!this.searchMatchesDefault()?(this.clearButton&&(this.clearButton.hidden=!1),I(this.searchForm)):(this.clearButton&&(this.clearButton.hidden=!0),d(this.searchForm))}handleSelectedSuggestionResultEvent(t){const e=t.target;if(e.hasAttribute("data-search")){g(this.searchForm);return}let s=e.getAttribute("data-value");s[s.length-1]!==":"&&(s+=" ");const r=this.searchInput.value.slice(0,this.searchInput.selectionEnd).replace(/\S+$/,""),i=this.searchInput.value.slice(this.searchInput.selectionEnd),o=i[0]!==" "?" ":"";this.searchInput.value=r+s+o+i,t.preventDefault(),this.searchInput.focus();const c=r.length+s.length;this.searchInput.setSelectionRange(c,c),m(this.searchInput,"input")}handleFormKeydownEvent(t){if(t.detail.hotkey==="Enter"){if(this.autocompleteResults.querySelector(".js-filter-loading")||this.autocompleteResults.querySelector(".js-navigation-item.navigation-focus"))return;g(this.searchForm)}}clear(){this.searchInput.value=this.getDefaultSearch(),this.getInitialValue().trim().length===0?this.updateFilterSuggestionResults():g(this.searchForm)}renderQualifierSuggestions(t){this.showAllQualifiersIfNoneMatch?this.renderMatchingOrAllQualifierSuggestions(t):this.renderMatchingQualifierSuggestions(t)}renderMatchingOrAllQualifierSuggestions(t){const e=this.fetchQualifierSuggestions(),s=this.filterSuggestionsList(e,t,{fuzzy:this.fuzzyMatchQualifiers}).then(r=>r.length===0?e:r);this.renderSuggestionDropdown(s)}renderMatchingQualifierSuggestions(t){const e=this.filterSuggestionsList(this.fetchQualifierSuggestions(),t,{fuzzy:this.fuzzyMatchQualifiers});this.renderSuggestionDropdown(e)}renderValueSuggestions(t,e){const s=this.fetchMatchingSuggestions(t,e);this.renderSuggestionDropdown(s)}async fetchMatchingSuggestions(t,e){const s=this.fetchSuggestionsForQualifier(t);return(await this.filterSuggestionsList(s,e,{fuzzy:this.fuzzyMatchValues})).map(i=>({value:`${t}:${i.value}`,description:i.description}))}async filterSuggestionsList(t,e,{fuzzy:s}={fuzzy:!0}){const r=await t,i=e.trim().toLowerCase();return!i||i.length===0?r:r.filter(o=>s?o.value.toLowerCase().includes(i):o.value.toLowerCase().startsWith(i))}renderSuggestionDropdown(t){S(a`
+        <div>
+          ${this.renderSearchWarningIfRequired()}
+          ${this.shouldRenderSubmissionOption()?this.renderSearchSuggestion():""}
+          ${v(this.renderSuggestionList(t),this.renderLoadingItem())}
+        </div>
+      `,this.autocompleteResults),this.postDropdownRender()}renderSearchWarningIfRequired(){const t=this.invalidSearchTerms();if(!t||t.length===0)return"";let e=a``;const s=this.getFilterSupportURL();return s&&(e=a`<a class="js-navigation-item js-navigation-open px-1" href="${s}" target="_blank">
+        Learn more about filters.
+      </a>`),a`
+      <div class="color-bg-attention color-fg-muted ml-n2 mr-n2 mt-n1 py-1 px-2 js-search-warning-container">
+        Sorry, we don't support the <span class="text-bold">${t}</span> filter yet. ${e}
+      </div>
+    `}getFilterSupportURL(){return this.searchInput.getAttribute("data-filter-support-url")}postDropdownRender(){}renderSearchSuggestion(){const t=this.searchInput.value.trim();return t.length===0?a``:/:\s|:$/g.test(t)?a``:a`
+      <div class="border-bottom-0 rounded-1 py-1 px-2 mx-0 mb-1 js-navigation-item" data-search="true">
+        <span class="text-bold">${t}</span> - submit
+      </div>
+    `}searchMatchesDefault(){return this.searchInput.value.trim()===this.getDefaultSearch().trim()}getInitialValue(){const t="data-initial-value",e=this.searchInput.getAttribute(t);if(e===null)throw new Error(`${t} is missing from search input`);return e}getDefaultSearch(){const t="data-default-value",e=this.searchInput.getAttribute(t);if(e===null)throw new Error(`${t} is missing from search input`);return e}renderSuggestionsTitle(){return a`<h6 class="width-full text-normal border-bottom color-bg-default color-fg-muted py-2 mb-2">
+      ${this.suggestionsTitle}
+    </h6>`}async renderSuggestionList(t){const s=(await t).map(r=>a`
+          <div
+            class="border-bottom-0 rounded-1 py-1 px-2 mx-0 mb-1 js-navigation-item"
+            data-value="${r.value}"
+          >
+            <span class="text-bold">${r.value}</span>${this.spaceBetweenValueAndDescription?" ":""}<span
+              class="autocomplete-text-qualifier color-fg-muted"
+              >&nbsp;${r.description}</span
+            >
+            ${r.isAlpha&&this.alphaTag} ${r.isBeta&&this.betaTag}
+          </div>
+        `);return s.length&&s.unshift(this.renderSuggestionsTitle()),s}renderLoadingItem(){return a`
+      ${this.renderSuggestionsTitle()}
+      <span class="js-filter-loading">loading...</span>
+    `}handleSearchBlur(){this.hideFilterSuggestions(),this.selectorOfElementToActivateOnBlur&&d(document.querySelector(this.selectorOfElementToActivateOnBlur))}inputKey(t){t.key==="Escape"&&this.handleSearchBlur()}shouldRenderSubmissionOption(){return this.showSubmissionOptionIfInvalidSearchTerms||!this.invalidSearchTerms()}static tagFn(t){return a`<span class="lh-condensed px-1 rounded-1 border color-border-success">${t}</span>`}};let u=f("B",p);T(u,"BaseFilterElement"),h([l],u.prototype,"autocompleteDropdown",2),h([l],u.prototype,"autocompleteResults",2),h([l],u.prototype,"clearButton",2),h([l],u.prototype,"searchForm",2),h([l],u.prototype,"searchInput",2),h([n({cache:x})],u.prototype,"cachedJSON",1)}}});
+//# sourceMappingURL=chunk-filter-input-3d8eb09e.js.map
