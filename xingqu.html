@@ -114,15 +114,39 @@
 
         <section class="page-banner">
             <div class="container">
-                <span class="page-kicker">Interest Profile</span>
-                <h1>兴趣活动</h1>
-                <p>维护个人兴趣画像，让系统推荐更贴合你的校园活动与圈子。</p>
+                <span class="page-kicker">Deep User Profile</span>
+                <h1>兴趣画像配置中心</h1>
+                <p>将兴趣、行为和圈子关系转化为模型输入特征，让推荐结果更贴合个人校园生活。</p>
             </div>
         </section>
 
         <!-- 网站主体内容 -->
         <div class="site-section">
             <div class="container">
+                <div class="ai-profile-lab">
+                    <div class="ai-profile-panel">
+                        <span class="page-kicker">Feature Vector</span>
+                        <h2>当前用户向量</h2>
+                        <p>系统根据已选兴趣生成 128 维兴趣向量，作为深度排序模型的核心输入。</p>
+                        <div class="ai-profile-bars">
+                            <div><span>音乐节</span><b style="width: 94%"></b><em>0.94</em></div>
+                            <div><span>摄影展</span><b style="width: 83%"></b><em>0.83</em></div>
+                            <div><span>旅行活动</span><b style="width: 79%"></b><em>0.79</em></div>
+                        </div>
+                    </div>
+                    <div class="ai-model-panel">
+                        <span class="page-kicker">Model Inputs</span>
+                        <h2>推荐模型输入特征</h2>
+                        <div class="ai-feature-chips">
+                            <span>兴趣标签</span><span>历史评分</span><span>报名频次</span><span>圈子互动</span><span>时间偏好</span><span>地点距离</span>
+                        </div>
+                        <div class="ai-model-stats">
+                            <div><strong>128d</strong><span>用户嵌入</span></div>
+                            <div><strong>64d</strong><span>活动嵌入</span></div>
+                            <div><strong>0.91</strong><span>画像完整度</span></div>
+                        </div>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-lg-12">
                         <!-- 我的兴趣卡片 -->

@@ -127,13 +127,21 @@
             <div class="half-post-entry d-block d-lg-flex bg-light">
               <div class="img-bg" style="background-image: url('static/picture/篮球赛2.jfif')"></div>
               <div class="contents">
-                <!-- <span class="caption">计算机</span> -->
+                <span class="ai-kicker">Deep Learning Recommendation</span>
                 <h2><a href="blog-single.html">“青春杯”篮球赛</a></h2>
+                <div class="ai-hero-metrics">
+                  <div><strong>96.8%</strong><span>兴趣匹配</span></div>
+                  <div><strong>0.87</strong><span>协同过滤相似度</span></div>
+                  <div><strong>Top 1</strong><span>今日推荐排序</span></div>
+                </div>
                 <p class="mb-3"></p>
                 <p class="mb-3">时间: 2025年04月02日  上午 9:00 - 11:00</p>
                   <p class="mb-3">地点: 北苑篮球场</p>
                   <p class="mb-3">人数: 16/20</p>
                   <p class="mb-3">类型: Sport-运动</p>
+                <div class="ai-reason-tags">
+                  <span>运动偏好命中</span><span>同圈好友参与</span><span>时间窗口匹配</span>
+                </div>
                 
                 <div class="post-meta">
                   <span class="d-block"><a href="#">体育联盟</a> 发表于 <a href="#">Sport</a></span>
@@ -151,13 +159,21 @@
             <div class="half-post-entry d-block d-lg-flex bg-light">
               <div class="img-bg" style="background-image: url('static/picture/草坪.jfif')"></div>
               <div class="contents">
-                <!-- <span class="caption">计算机</span> -->
+                <span class="ai-kicker">Neural Ranking Result</span>
                 <h2><a href="blog-single.html">草坪音乐节</a></h2>
+                <div class="ai-hero-metrics">
+                  <div><strong>94.2%</strong><span>兴趣匹配</span></div>
+                  <div><strong>0.82</strong><span>内容相似度</span></div>
+                  <div><strong>+38%</strong><span>实时热度</span></div>
+                </div>
                 <p class="mb-3"></p>
                 <p class="mb-3">时间: 2025年01月01日  下午 19:00 - 21:00</p>
                   <p class="mb-3">地点: 学校运动场</p>
                   <p class="mb-3">人数: 49/100</p>
                   <p class="mb-3">类型: Music-音乐</p>
+                <div class="ai-reason-tags">
+                  <span>音乐偏好命中</span><span>高热度活动</span><span>相似用户喜欢</span>
+                </div>
                 
                 <div class="post-meta">
                   <span class="d-block"><a href="#">音乐人</a> 发表于 <a href="#">Music</a></span>
@@ -174,6 +190,44 @@
       </div>
     </div>
   
+    <section class="site-section ai-system-section">
+      <div class="container">
+        <div class="ai-dashboard-grid">
+          <div class="ai-profile-panel">
+            <span class="page-kicker">User Embedding</span>
+            <h2>王同学的兴趣画像</h2>
+            <p>系统综合浏览、报名、评分和圈子行为生成用户向量，用于实时匹配校园活动。</p>
+            <div class="ai-profile-bars">
+              <div><span>音乐活动</span><b style="width: 92%"></b><em>0.92</em></div>
+              <div><span>运动赛事</span><b style="width: 86%"></b><em>0.86</em></div>
+              <div><span>科技讲座</span><b style="width: 78%"></b><em>0.78</em></div>
+              <div><span>摄影展览</span><b style="width: 71%"></b><em>0.71</em></div>
+            </div>
+          </div>
+          <div class="ai-model-panel">
+            <span class="page-kicker">Model Pipeline</span>
+            <h2>深度学习推荐流程</h2>
+            <div class="ai-flow">
+              <div><strong>01</strong><span>行为采集</span></div>
+              <div><strong>02</strong><span>兴趣编码</span></div>
+              <div><strong>03</strong><span>召回候选</span></div>
+              <div><strong>04</strong><span>神经排序</span></div>
+            </div>
+            <div class="ai-model-stats">
+              <div><strong>12,486</strong><span>训练样本</span></div>
+              <div><strong>89.7%</strong><span>Top-K 命中率</span></div>
+              <div><strong>34ms</strong><span>推荐响应</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ai-explain-grid">
+          <div class="ai-explain-card"><strong>推荐理由</strong><p>你最近关注篮球圈和运动会，系统检测到该活动与运动偏好、好友参与和空闲时间高度重合。</p></div>
+          <div class="ai-explain-card"><strong>排序依据</strong><p>候选活动先由内容相似度召回，再按兴趣匹配、社交热度、时间距离和历史评分综合排序。</p></div>
+          <div class="ai-explain-card"><strong>可解释特征</strong><p>当前权重最高的特征为兴趣标签 42%、同圈互动 28%、活动热度 18%、地点距离 12%。</p></div>
+        </div>
+      </div>
+    </section>
+
 
     <div class="site-section">
       <div class="container">
@@ -191,6 +245,7 @@
                 <div class="post-entry-1">
                   <a href="blog-single.html"><img src="static/picture/摄影展.jpeg" alt="Image" class="img-fluid"></a>
                   <h2><a href="blog-single.html">摄影展</a></h2>
+                  <div class="ai-card-score"><strong>91%</strong><span>视觉兴趣匹配</span></div>
                    <p class="mb-3"></p>
                 <p class="mb-3">时间: 2025年03月01日  上午 9:00 - 12:00</p>
                   <p class="mb-3">地点: 美术馆</p>
@@ -207,7 +262,8 @@
                 <div class="post-entry-2 d-flex bg-light">
                   <div class="thumbnail" style="background-image: url('static/picture/电影.jpg')"></div>
                   <div class="contents">
-                    <h2><a href="blog-single.html">梁静茹歌友会</a></h2>
+                  <h2><a href="blog-single.html">梁静茹歌友会</a></h2>
+                    <div class="ai-card-score"><strong>88%</strong><span>音乐偏好命中</span></div>
                     <div class="post-meta">
                       <span class="d-block"><a href="#">茹你一样</a> 发表于 <a href="#">音乐圈</a></span>
                       <span class="date-read">2025.01.18<span class="mx-1">&bullet;</span> 10:32  <span class="mx-1">&bullet;</span> </span>
@@ -220,6 +276,7 @@
                   <div class="thumbnail" style="background-image: url('static/picture/img_v_2.jpg')"></div>
                   <div class="contents">
                     <h2><a href="blog-single.html">美妆交流会</a></h2>
+                    <div class="ai-card-score"><strong>82%</strong><span>生活圈相似用户</span></div>
                     <div class="post-meta">
                       <span class="d-block"><a href="#">爱美人</a> 发表于 <a href="#">生活圈</a></span>
                       <span class="date-read">2025.03.15<span class="mx-1">&bullet;</span> 12:22 </span>
@@ -232,6 +289,7 @@
                   <div class="thumbnail" style="background-image: url('static/picture/跨年.jpg')"></div>
                   <div class="contents">
                     <h2><a href="blog-single.html">爵士音乐会</a></h2>
+                    <div class="ai-card-score"><strong>79%</strong><span>夜间活动偏好</span></div>
                     <div class="post-meta">
                       <span class="d-block"><a href="#">三个字</a> 发表于 <a href="#">音乐圈</a></span>
                       <span class="date-read">2025.3.27<span class="mx-1">&bullet;</span> 15:32 <span>
@@ -251,6 +309,7 @@
               <div class="number align-self-start">01</div>
               <div class="trend-contents">
                 <h2><a href="blog-single.html">2025届毕业晚会</a></h2>
+                <div class="ai-rank-reason">神经排序分 0.94 · 音乐圈活跃用户优先</div>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">校艺术团</a> 发表于 <a href="#">音乐圈</a></span>
                   <span class="d-block">活动地点：学校音乐厅</a></span>
@@ -264,6 +323,7 @@
               <div class="number align-self-start">02</div>
               <div class="trend-contents">
                <h2><a href="blog-single.html">崂山一日游</a></h2>
+                <div class="ai-rank-reason">协同过滤相似度 0.89 · 旅行兴趣命中</div>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">旅途有你</a> 发表于 <a href="#">聚会圈</a></span>
                    
@@ -277,6 +337,7 @@
               <div class="number align-self-start">03</div>
               <div class="trend-contents">
               <h2><a href="blog-single.html">王者荣耀争霸赛</a></h2>
+                <div class="ai-rank-reason">同圈好友参与 + 游戏偏好召回</div>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">王二狗</a> 发表于 <a href="#">游戏圈</a></span>
                   <span class="d-block">活动地点：社团活动中心</a></span>
@@ -289,6 +350,7 @@
               <div class="number align-self-start">04</div>
               <div class="trend-contents">
                <h2><a href="blog-single.html">周杰伦歌友会</a></h2>
+                <div class="ai-rank-reason">音乐标签强匹配 · 热度上升 31%</div>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">杰伦小迷妹</a> 发表于 <a href="#">音乐圈</a></span>
                     <span class="d-block">活动地点：杰杰KTV</a></span>
@@ -314,6 +376,7 @@
           <div class="contents">
             <!-- <span class="caption">计算机</span> -->
             <h2><a href="blog-single.html">网络技术探讨会</a></h2>
+            <div class="ai-card-score"><strong>86%</strong><span>科技兴趣向量匹配</span></div>
             <p class="mb-3">有时，我们都在奋斗！主动网络艺术是一个全球性的网络组织，它问我如何才能帮助你现在做得更好？加入我们全球任何一个城市，让我们改变你对网络的一切信念！我们将向您展示如何通过我们的“我的赠予”方法建立强大的关系，在每次活动中都会教授和练习。通过给予的综合力量，我们帮助连接各行各业的个人，帮助彼此从生活中得到他们想要的东西。</p>
             
             <div class="post-meta">
@@ -337,6 +400,7 @@
               <div class="thumbnail" style="background-image: url('static/picture/2.jpeg')"></div>
               <div class="contents">
                 <h2><a href="blog-single.html">人工智能探讨会</a></h2>
+                <div class="ai-card-score"><strong>95%</strong><span>AI 标签强相关</span></div>
                 <p class="mb-3">你的基于Android的智能手机不仅仅是一部手机，它是一台功能强大、用途广泛的电脑。这也很难弄清楚。患者图书馆工作人员将使用大屏幕显示器演示如何轻松使用和享受您的Android手机（或平板电脑）。</p>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">李浩然</a> 发表于 <a href="#">科技圈</a></span>
@@ -348,6 +412,7 @@
               <div class="thumbnail" style="background-image: url('static/picture/3.jpg')"></div>
               <div class="contents">
                 <h2><a href="blog-single.html">机器人探讨会</a></h2>
+                <div class="ai-card-score"><strong>90%</strong><span>科创行为相似</span></div>
                 <p class="mb-3">在机器人编程竞赛中，凭借编程能力，像拥有翅膀一样，在创意的天空中自由翱翔，展现独特的编程才华。</p>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">王瑞霖</a> 发表于 <a href="#">科技圈</a></span>
@@ -359,6 +424,7 @@
               <div class="thumbnail" style="background-image: url('static/picture/4.jpg')"></div>
               <div class="contents">
                 <h2><a href="blog-single.html">科技探讨会</a></h2>
+                <div class="ai-card-score"><strong>84%</strong><span>内容特征匹配</span></div>
                 <p class="mb-3">面对校园科技馆中充满奥秘的展品，积极探索科技先驱的创新历程，对科技知识有着强烈的好奇心和探索精神。</p>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">张启铭</a> 发表于 <a href="#">科技圈</a></span>
@@ -375,6 +441,7 @@
               <div class="thumbnail" style="background-image: url('static/picture/5.png')"></div>
               <div class="contents">
                 <h2><a href="blog-single.html">3D打印探讨会</a></h2>
+                <div class="ai-card-score"><strong>81%</strong><span>实践偏好命中</span></div>
                 <p class="mb-3">在 3D 打印工作坊，凭借天马行空的空间设计思维，如同精灵施展魔法一般，将创意通过先进技术转化为现实作品。</p>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">柳若诗</a> 发表于 <a href="#">科技圈</a></span>
@@ -386,6 +453,7 @@
               <div class="thumbnail" style="background-image: url('static/picture/6.jpg')"></div>
               <div class="contents">
                 <h2><a href="blog-single.html">科创探讨会</a></h2>
+                <div class="ai-card-score"><strong>87%</strong><span>科技圈召回</span></div>
                 <p class="mb-3">在科技讲座现场，聆听专家讲解，吸收前沿知识，开启智慧大门，是善于从科技知识中汲取力量的达人。</p>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">江晚吟</a> 发表于 <a href="#">科技圈</a></span>
@@ -397,6 +465,7 @@
               <div class="thumbnail" style="background-image: url('static/picture/7.jpg')"></div>
               <div class="contents">
                 <h2><a href="blog-single.html">虚拟现实探讨会</a></h2>
+                <div class="ai-card-score"><strong>83%</strong><span>新技术兴趣匹配</span></div>
                 <p class="mb-3">在虚拟现实体验活动中，率先感受前沿科技魅力，积极分享新奇想法，引领科技体验潮流。</p>
                 <div class="post-meta">
                   <span class="d-block"><a href="#">顾轻舞</a> 发表于 <a href="#">科技圈</a></span>
