@@ -33,6 +33,17 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    var pageName = window.location.pathname.split('/').pop() || 'index.html';
+    Array.prototype.slice.call(document.querySelectorAll('.site-menu li')).forEach(function (item) {
+      var link = item.querySelector('a[href]');
+      if (!link) {
+        return;
+      }
+      var href = link.getAttribute('href');
+      var isCurrent = href === pageName || (pageName === '' && href === 'index.html');
+      item.classList.toggle('active', isCurrent);
+    });
+
     var forms = Array.prototype.slice.call(document.querySelectorAll('.search-form'));
     if (!forms.length) {
       return;
